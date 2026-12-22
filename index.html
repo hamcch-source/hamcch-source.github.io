@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="naver-site-verification" content="f79df8a87ec99e3206897d394e9295f4d30ea0ee" />
+<meta name="description" content="냉난방 효율 진단기 — 우리 집 냉난방 요금과 절감 가능성을 무료로 진단해 보세요. HVAC Efficiency Checker, a free web tool." />
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+<title>냉난방 효율 진단기 | HVAC Efficiency Checker</title>
+<style>
+  :root {
+    --ground: #f6f7f9;
+    --card: #ffffff;
+    --text: #111214;
+    --quiet: #5f656e;
+    --faint: #9aa0a8;
+    --line: #e4e7eb;
+    --accent: #3b6ea5;
+    --accent-strong: #2f5a8a;
+    --on-accent: #ffffff;
+    --shadow: 0 12px 32px rgb(17 18 20 / 8%), 0 2px 6px rgb(17 18 20 / 5%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1b1d22;
+      --text: #f4f5f7;
+      --quiet: #b6bac4;
+      --faint: #7e8490;
+      --line: #2a2d34;
+      --accent: #6ea3d8;
+      --accent-strong: #8bb8e4;
+      --on-accent: #0d1520;
+      --shadow: 0 12px 32px rgb(0 0 0 / 40%), 0 2px 6px rgb(0 0 0 / 25%);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  main {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px 28px 28px;
+    box-shadow: var(--shadow);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin: 0 0 10px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 5.6vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .title-en {
+    margin: 0 0 20px;
+    font-size: clamp(15px, 3.6vw, 17px);
+    font-weight: 500;
+    color: var(--quiet);
+  }
+  p.ko {
+    margin: 0 0 14px;
+    font-size: 16px;
+  }
+  p.en {
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    color: var(--quiet);
+  }
+  .cta {
+    display: block;
+    width: 100%;
+    padding: 17px 20px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+    text-align: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  .cta:hover { background: var(--accent-strong); }
+  .cta:active { transform: translateY(1px); }
+  .cta:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .cta small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  .url {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    color: var(--faint);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .notes {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 10px;
+  }
+  .note {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+    font-size: 14px;
+    color: var(--quiet);
+  }
+  .note .tag {
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    line-height: 1.5;
+  }
+  footer {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+  }
+  @media (max-width: 420px) {
+    main { padding: 28px 18px 22px; border-radius: 16px; }
+    .cta { font-size: 17px; padding: 16px 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="badge">무료 웹 도구 · Free web tool</p>
+  <h1>냉난방 효율 진단기</h1>
+  <p class="title-en" lang="en">HVAC Efficiency Checker</p>
+
+  <p class="ko">우리 집 냉난방 요금은 어디서 새고 있을까요? 간단한 질문 몇 가지로 예상 절감액과 우선 실천 가이드를 무료로 확인해 보세요.</p>
+  <p class="en" lang="en">Wondering where your heating and cooling costs go? Answer a few simple questions to see your estimated savings and a prioritized action guide — free, no sign-up.</p>
+
+  <a class="cta" href="https://hamcch-source.github.io/hvac-efficiency-guide/">
+    진단 시작하기
+    <small lang="en">Open HVAC Efficiency Checker →</small>
+  </a>
+  <p class="url">https://hamcch-source.github.io/hvac-efficiency-guide/</p>
+
+  <div class="notes" aria-label="안내">
+    <div class="note">
+      <span class="tag">한국어</span>
+      <span>별도 가입 없이 브라우저에서 바로 사용합니다. 입력한 조건은 이용하는 기기의 브라우저 안에만 저장되며 외부 서버로 전송되지 않습니다.</span>
+    </div>
+    <div class="note">
+      <span class="tag">EN</span>
+      <span lang="en">Runs in your browser with no sign-up. What you enter stays only in your browser on your device and is never sent to an external server. The tool supports Korean and English.</span>
+    </div>
+  </div>
+
+  <footer lang="en">hamcch-source.github.io</footer>
+</main>
+</body>
+</html>
